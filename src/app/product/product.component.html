@@ -1,0 +1,85 @@
+<h2>Products</h2>
+<div class="fullview">
+  <aside class="sidebar">
+    <h2>Filter</h2>
+    <!-- <div class="example-action-buttons">
+      <button matButton (click)="accordion().openAll()">Expand All</button>
+      <button matButton (click)="accordion().closeAll()">Collapse All</button>
+    </div> -->
+    <mat-accordion class="example-headers-align" multi>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Availability</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-checkbox class="example-margin" [(ngModel)]="stock">In Stock</mat-checkbox>
+        <mat-checkbox class="example-margin" [(ngModel)]="unstock">Out of Stock</mat-checkbox>
+      </mat-expansion-panel>
+    </mat-accordion>
+    <mat-accordion class="example-headers-align" multi>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Price</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-form-field class="example-full-width">
+          <mat-label>From</mat-label>
+          <input matInput>
+        </mat-form-field>
+        <mat-form-field class="example-full-width">
+          <mat-label>To</mat-label>
+          <input matInput>
+        </mat-form-field>
+      </mat-expansion-panel>
+    </mat-accordion>
+    <mat-accordion class="example-headers-align">
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Weight</mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-form-field>
+          <mat-select multiple>
+            @for(price of priceList; track $index; let i = $index){
+            <mat-option [value]="price">{{price}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </aside>
+  <div class="flex-container">
+    <!-- Loop through the products array -->
+    @for(product of products; track product.id){
+    <div class="flex-item">
+      <mat-card class="product-card" appearance="outlined">
+        <img mat-card-image src="images/{{product.imageUrl}}">
+        <mat-card-content>
+          <mat-card-title>{{product.name}}</mat-card-title>
+
+          <mat-form-field appearance="fill" class="weight-select">
+            <mat-label>Weight</mat-label>
+            <mat-select [(ngModel)]="selectedWeight[product.id]">
+              @for(option of product.price.weight; track option.weight){
+              <mat-option [value]="option.weight">
+                {{ option.weight }}g - {{ option.price | currency:'INR' }}
+              </mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="qty-input">
+            <mat-label>Qty</mat-label>
+            <input matInput type="number" min="1" [(ngModel)]="selectedQty[product.id]" />
+          </mat-form-field>
+
+          <p class="price">
+            Unit price: {{ getUnitPrice(product) | currency:'INR' }}
+          </p>
+
+          <button mat-raised-button color="primary" (click)="addToCart(product)">
+            Add to cart
+          </button>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    }
+  </div>
+</div>

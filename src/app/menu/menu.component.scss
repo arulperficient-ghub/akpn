@@ -1,0 +1,32 @@
+.mat-toolbar{
+  background-color: cornflowerblue;
+  color: white;
+}
+
+.mat-button{
+   color: white;
+}
+
+.spacer{
+  flex: 1 1 auto;
+}
+
+.logo-section,
+.user-section {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-section {
+  gap: 10px;
+}
+
+.user-section {
+  margin-left: 20px;
+  font-size: 16px;
+  gap: 6px;
+}
+
+.user-section mat-icon {
+  margin: 0;
+}

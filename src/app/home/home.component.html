@@ -1,0 +1,52 @@
+<section class="home-hero">
+  <div class="hero-content">
+    <h1>Welcome to AKPN</h1>
+    <p>Experience authentic south Indian idly podi crafted for taste and quality.</p>
+    <a routerLink="/products" class="hero-button">Shop Products</a>
+  </div>
+  <div class="hero-image">
+    <img src="images/akpn.jpg" alt="AKPN" />
+  </div>
+</section>
+
+<section class="home-features">
+  <h2>Why choose AKPN?</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <h3>Authentic Flavor</h3>
+      <p>Traditional recipe with premium ingredients for a rich, aromatic taste.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Multiple pack sizes</h3>
+      <p>Available in 50g, 100g, 250g, 500g and 1kg packs.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Quality Ingredients</h3>
+      <p>Handpicked spices, lentils, and fresh herbs for perfect taste.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Fast Delivery</h3>
+      <p>Quick, tracked delivery across locations with secure packaging.</p>
+    </div>
+  </div>
+</section>
+
+<section class="home-products">
+  <h2>Featured Products</h2>
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let product of featuredProducts">
+      <img src="images/{{ product.image }}" alt="{{ product.name }}" />
+      <div class="product-details">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <strong>{{ product.price }}</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-cta">
+  <h2>Ready to try the best idly podi?</h2>
+  <a routerLink="/products" class="cta-button">Browse All Products</a>
+</section>
+

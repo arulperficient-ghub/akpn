@@ -1,0 +1,39 @@
+.cart {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  column-gap: 16px;
+  align-items: start;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.item mat-card {
+  padding: 16px;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.payment-card {
+  padding: 16px;
+}
+
+.payment-field {
+  margin-top: 12px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.empty-state {
+  padding: 24px;
+  text-align: center;
+}

@@ -1,0 +1,16 @@
+<mat-toolbar color="primary">
+  <span class="logo-section">
+    <img src="images/akpn_logo.png" alt="AKPN Logo" style="height: 40px; width: auto;" />
+    <span style="font-size: 20px; font-weight: bold;">AKPN</span>
+  </span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/home">Home</a>
+  <a mat-button routerLink="/products">Products</a>
+  <a mat-button routerLink="/cart">Cart</a>
+  <a mat-button routerLink="/contact">Contact Us</a>
+  <span class="user-section">
+    <mat-icon>account_circle</mat-icon>
+    <span>{{ userName }}</span>
+  </span>
+</mat-toolbar>
+
