@@ -21,7 +21,8 @@ export enum PaymentMethod {
   COD = 'COD',
   UPI = 'UPI',
   CARD = 'CARD',
-  WALLET = 'WALLET'
+  WALLET = 'WALLET',
+  QR = 'QR'
 }
 
 export interface OrderPayload {

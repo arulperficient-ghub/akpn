@@ -26,11 +26,12 @@ import { OrderPayload, PaymentMethod } from '../model/product';
   styleUrl: './cart.component.css',
 })
 export class CartComponent {
-  paymentMethods = Object.values(PaymentMethod).filter(method => method === PaymentMethod.UPI); // Exclude WALLET if not needed
+  paymentMethods = Object.values(PaymentMethod).filter(method => method === PaymentMethod.UPI || method === PaymentMethod.QR); // Exclude WALLET if not needed
 
   selectedMethod = PaymentMethod.UPI;
 
-  upiId = 'arul.balu20@okicici';
+  upiId = '';
+  //upiId = 'kavithapmca@oksbi';
   cardNumber = '';
   walletId = '';
 

@@ -50,6 +50,11 @@
           </mat-form-field>
         </div>
 
+        <div *ngIf="selectedMethod === 'QR'" class="qr-section">
+          <!-- <p class="qr-text">Scan the QR code below to complete your payment.</p> -->
+          <!-- <img src="images/gpay.jpg" alt="Google Pay QR code" class="qr-image" /> -->
+        </div>
+
         <div *ngIf="selectedMethod === 'CARD'" class="payment-field">
           <mat-form-field appearance="fill" class="full-width">
             <mat-label>Card number</mat-label>
@@ -85,12 +90,18 @@
           <textarea matInput [(ngModel)]="customerAddress"></textarea>
         </mat-form-field>
 
-        <button
+        <!-- <button
           mat-raised-button
           color="primary"
           (click)="placeOrder()"
           [disabled]="!customerName || cartItems.length === 0"
-        >
+        >         -->
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="placeOrder()"
+          disabled
+        > 
           Place order
         </button>
       </mat-card-content>
